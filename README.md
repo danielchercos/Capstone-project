@@ -40,6 +40,7 @@ where to look first. It does not replace a reviewer.
 ├── processed_data_histgb.ipynb      # model comparison, tuning, test, charts
 ├── processed_data_xgboost.ipynb     # alternative XGBoost model run
 ├── extra_test_stats.py              # extra test statistics and intervals
+├── requirements.txt                 # Python package versions
 ├── data/
 │   └── raw/
 │       ├── who_clinical_trials_infectious_2000_2025.csv
@@ -62,6 +63,7 @@ where to look first. It does not replace a reviewer.
 | `processed_data_histgb.ipynb` | Compares the five model families, runs rolling-origin cross-validation and tuning, scores the final test set, and saves figures, metrics, and the fitted model pipeline. |
 | `processed_data_xgboost.ipynb` | Alternative XGBoost model run, kept for the model comparison history. |
 | `extra_test_stats.py` | Loads the saved model pipeline and test data. Writes bootstrap intervals, top-k results, calibration, net benefit, regional and disease AUC, and the logistic comparison. |
+| `requirements.txt` | Python package versions for the cleaning, modelling, plotting, and notebook environment. |
 | `data/raw/who_clinical_trials_infectious_2000_2025.csv` | Raw registry extract: 52,630 rows and 15 columns (27 MB). |
 | `data/raw/processed_data.csv` | Cleaned modelling table: 38,274 rows and 18 columns. |
 | `output/figures/` | The four EDA charts: disease mix, sponsor by region, trial volume by year, and completion heatmap. |
@@ -76,17 +78,30 @@ Older runs in `output/` are kept for the model comparison and tuning history
 
 ## How to run it
 
-The project uses Python 3.12.7 and the local `.venv` environment. The main
-libraries are pandas, NumPy, scikit-learn, matplotlib, joblib, SHAP, XGBoost,
-and JupyterLab.
+The project uses Python 3.12.7. The package versions are pinned in
+`requirements.txt`.
+
+### Setup
 
 From the repository root:
 
 ```bash
-# Activate the environment (Windows PowerShell / Git Bash)
+# Create and activate a new environment (Windows Git Bash)
+python -m venv .venv
 source .venv/Scripts/activate
 
-# Start JupyterLab, then run the two notebooks in this order:
+# Install the required packages
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+```
+
+In Windows PowerShell, activate the environment with
+`.venv\Scripts\Activate.ps1` instead of the `source` line.
+
+### Run
+
+```bash
+# Start JupyterLab
 python -m jupyter lab
 
 # Rebuild the extra test statistics (after the model run exists)
@@ -94,9 +109,11 @@ python extra_test_stats.py
 ```
 
 Run `Data cleaning and EDA.ipynb` first. It creates the cleaned table used by
-`processed_data_histgb.ipynb`. The model notebook writes a new timestamped run
-under `output/`. The script `extra_test_stats.py` reads the latest saved model
-run and writes `output/extra_test_stats/stats.json`.
+`processed_data_histgb.ipynb`. Then run `processed_data_histgb.ipynb` for the
+main model. `processed_data_xgboost.ipynb` is an optional alternative model
+run. The model notebooks write new timestamped runs under `output/`. The script
+`extra_test_stats.py` reads the latest saved model run and writes
+`output/extra_test_stats/stats.json`.
 
 The reported run used random seed 42, a time-ordered 80/20 split, five
 rolling-origin folds, and one final test score at the frozen 0.13 cut.

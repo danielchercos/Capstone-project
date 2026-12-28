@@ -1,7 +1,7 @@
 {
   "model": "histgb",
   "language": "python",
-  "data": "c:\\Users\\Lenovo\\Neuefisch\\content\\ds-capstone-project-template\\data\\raw\\processed_data.csv",
+  "data": "data/raw/processed_data.csv",
   "metric": "roc_auc",
   "cv": 0.6756,
   "best": {

@@ -1,7 +1,7 @@
 {
   "model": "histgb",
   "language": "python",
-  "data": "C:\\Users\\Lenovo\\Neuefisch\\Content\\ds-capstone-project-template\\data\\raw\\processed_data.csv",
+  "data": "data/raw/processed_data.csv",
   "task": "classification",
   "metric": "roc_auc",
   "baseline": "baseline",

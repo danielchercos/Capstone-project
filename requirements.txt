@@ -1,0 +1,15 @@
+# Core data and modelling
+pandas==3.1.1
+numpy==2.5.5
+scikit-learn==1.9.1
+shap==0.54.1
+xgboost==3.4.1
+joblib==1.6.0
+
+# Plotting
+matplotlib==3.11.2
+cycler==0.12.1
+
+# Notebook environment
+jupyterlab==4.6.7
+ipykernel==7.4.0
