@@ -1,0 +1,46 @@
+{
+  "method": "minimum expected cost (FP + 5*FN) on pooled out-of-fold TimeSeriesSplit scores",
+  "n_splits": 5,
+  "oof_rows": 25515,
+  "oof_failures": 3707,
+  "oof_auc_pooled": 0.6796552968536653,
+  "frozen_cut": 0.13,
+  "oof_cost": 14757,
+  "formula_cut": 0.16666666666666666,
+  "test_at_cut": {
+    "tp": 666,
+    "fp": 1969,
+    "fn": 316,
+    "tn": 4704,
+    "flagged": 2635,
+    "sensitivity": 0.6782077393075356,
+    "specificity": 0.7049303161996103,
+    "precision": 0.2527514231499051,
+    "npv": 0.9370517928286852,
+    "mcc": 0.26966800903896626,
+    "f1": 0.36826098977052807,
+    "nne": 3.9564564564564564,
+    "cost": 3549
+  },
+  "net_benefit_at_cut": {
+    "model": 0.04856715992101924,
+    "all": -0.001974518945621895,
+    "none": 0.0
+  },
+  "alternative_cuts_on_test": {
+    "best_f1": {
+      "cut": 0.16,
+      "caught": 557,
+      "missed": 425,
+      "flagged": 1899,
+      "f1": 0.38667129468934397
+    },
+    "precision_equals_recall": {
+      "cut": 0.22,
+      "caught": 367,
+      "missed": 615,
+      "flagged": 983,
+      "f1": 0.37353689567430026
+    }
+  }
+}

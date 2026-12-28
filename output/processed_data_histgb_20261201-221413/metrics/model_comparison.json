@@ -1,0 +1,16 @@
+{
+  "model": "histgb",
+  "language": "python",
+  "data": "c:\\Users\\Lenovo\\Neuefisch\\content\\ds-capstone-project-template\\data\\raw\\processed_data.csv",
+  "task": "classification",
+  "metric": "roc_auc",
+  "baseline": "baseline",
+  "selected": "selected model",
+  "scores": {
+    "baseline": 0.5,
+    "logistic regression": 0.664,
+    "random forest": 0.6757,
+    "decision tree": 0.6124,
+    "selected model": 0.6756
+  }
+}

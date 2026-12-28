@@ -1,0 +1,11 @@
+{
+  "model": "histgb",
+  "language": "python",
+  "data": "C:\\Users\\Lenovo\\Neuefisch\\Content\\ds-capstone-project-template\\data\\raw\\processed_data.csv",
+  "metric": "roc_auc",
+  "cv": 0.6756,
+  "best": {
+    "learning_rate": 0.05,
+    "max_leaf_nodes": 15
+  }
+}
